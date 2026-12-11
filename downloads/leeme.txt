@@ -1,0 +1,56 @@
+CÓMO FUNCIONA EL BOTÓN "DESCARGAR PROYECTO"
+=============================================
+
+Cada proyecto en js/data.js tiene un campo "download" que apunta a un
+archivo dentro de esta carpeta (downloads/). Ese es el único lugar que
+necesitas tocar para conectar cada botón con tu código real:
+
+  {
+    id: 1,
+    title: "Calculadora en Consola — Java",
+    ...
+    download: "downloads/01-calculadora-java.zip",   <-- este archivo
+  }
+
+Para activar la descarga de un proyecto:
+  1. Comprime la carpeta de ese proyecto en tu computadora (.zip).
+  2. Ponle exactamente el mismo nombre que aparece en "download"
+     dentro de js/data.js (ver lista abajo).
+  3. Súbelo a esta carpeta (downloads/) en tu hosting (Netlify, etc.)
+
+Si algún proyecto todavía no lo quieres compartir para descarga,
+simplemente borra o comenta la línea "download: ..." de ese proyecto
+en data.js y el botón no aparecerá en su modal (así funciona ahora
+mismo, ya que ninguno de estos 24 archivos .zip existe todavía).
+
+ARCHIVOS ESPERADOS (nombre exacto → proyecto):
+------------------------------------------------
+01-calculadora-java.zip                    → Calculadora en Consola — Java
+02-cajero-automatico-java-poo.zip          → Cajero Automático en Consola — Java (POO)
+03-juegos-poo-java.zip                     → Juegos con POO — Java
+04-sistema-ventas-jsf.zip                  → Sistema de Ventas — Java Server Faces
+05-zonafit-gym-consola-java.zip            → Zona Fit Gym — Consola Java
+06-zonafit-gym-springboot.zip              → Zona Fit Gym — Java con Spring Boot
+07-pagina-responsive-1.zip                 → Página Web Responsive I
+08-pagina-responsive-2.zip                 → Página Web Responsive II
+09-pagina-responsive-3.zip                 → Página Web Responsive III
+10-buscador-recetas-api.zip                → Buscador de Recetas — API
+11-pixabay-v1.zip                          → Buscador de Imágenes — API Pixabay
+12-cotizador-cripto-v1.zip                 → Cotizador de Criptomonedas — API
+13-calculadora-propinas-json-server.zip    → Calculadora de Propinas — JSON Server
+14-pixabay-v2-async-await.zip              → Buscador de Imágenes — Pixabay (Async/Await)
+15-cotizador-cripto-v2-async-await.zip     → Cotizador de Criptomonedas (Async/Await)
+16-crm-clientes.zip                        → Sistema CRM de Clientes
+17-agencia-de-viajes.zip                   → Sistema de Agencia de Viajes
+18-cotizador-prestamos-react.zip           → Cotizador de Préstamos — React
+19-cotizador-prestamos-vue.zip             → Cotizador de Préstamos — Vue
+20-gestion-clientes-flask.zip              → Gestión de Clientes — Flask
+21-gestion-rh-angular-flask.zip            → Gestión de RH Fullstack — Angular + Flask
+22-gestion-rh-react-django.zip             → Gestión de RH Fullstack — React + Django
+23-android-calculadora-login.zip           → App Android — Calculadora con Login
+24-app-noticias-ionic-capacitor.zip        → App de Noticias — Ionic + Capacitor
+
+Nota: mientras no subas estos .zip, el botón "⬇ Descargar Proyecto"
+va a dar un error 404 al hacer clic, porque el archivo no existe en
+el servidor todavía. Esto es normal — solo súbelos cuando quieras
+activarlos.
