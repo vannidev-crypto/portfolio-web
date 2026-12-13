@@ -1,104 +1,56 @@
 // =====================================================
-//  ANIMATIONS — Reveal · Counters · Typing
+//  ANIMATIONS — Reveal · Contadores reales · Escritura
 // =====================================================
 (function () {
   "use strict";
 
-  /* ── REVEAL ON SCROLL ── */
-  const revealTargets = document.querySelectorAll(
-    ".reveal-up, .reveal-left, .reveal-right, " +
-      ".skill-card, .tl-item, .course-card, .mini-card",
-  );
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (revealTargets.length) {
+  /* ── REVEAL AL HACER SCROLL (solo fundido) ── */
+  const targets = document.querySelectorAll(".reveal, .tl-item, .skill-card");
+  if (targets.length && "IntersectionObserver" in window && !reduce) {
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          // respect CSS transition-delay already set via --d
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -55px 0px" },
+      (entries) => entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }),
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
     );
-    revealTargets.forEach((el) => io.observe(el));
+    targets.forEach((el) => io.observe(el));
+  } else {
+    targets.forEach((el) => el.classList.add("in"));
   }
 
-  /* ── COUNTER ANIMATION ── */
-  function runCounter(el) {
-    const target = parseInt(el.dataset.target, 10);
-    const duration = 1800;
-    const steps = 60;
-    const stepTime = duration / steps;
-    let current = 0;
-    const inc = target / steps;
+  /* ── CIFRAS DEL HERO: salen de los datos, no escritas a mano ── */
+  const sum = (arr, fn) => (arr || []).reduce((n, x) => n + fn(x), 0);
+  const values = {
+    projects: () => (window.PROJECTS || []).length,
+    aws: () => sum(window.AWS_CERTS, (g) => g.items.length),
+    udemy: () => document.querySelectorAll(".course-card").length,
+    techs: () => new Set((window.PROJECTS || []).flatMap((p) => p.techs)).size,
+  };
+  document.querySelectorAll(".counter").forEach((el) => {
+    const fn = values[el.dataset.source];
+    const n = fn ? fn() : parseInt(el.dataset.target, 10);
+    el.textContent = n;
+  });
 
-    const id = setInterval(() => {
-      current += inc;
-      if (current >= target) {
-        el.textContent = target + "+";
-        clearInterval(id);
-      } else {
-        el.textContent = Math.floor(current);
-      }
-    }, stepTime);
-  }
-
-  const counters = document.querySelectorAll(".counter");
-  if (counters.length) {
-    const cio = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            runCounter(entry.target);
-            cio.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.6 },
-    );
-    counters.forEach((c) => cio.observe(c));
-  }
-
-  /* ── TYPING EFFECT ── */
+  /* ── ESCRITURA DEL ROL (frases en js/config.js) ── */
   const typedEl = document.getElementById("typed");
-  if (typedEl) {
-    const phrases = [
-      "Junior Developer",
-      "Recién Egresado ING. Sistemas",
-      "React · Angular · Ionic Dev",
-      "Python & Node.js Backend",
-      "Linux & Servers Enthusiast",
-      "AI-Assisted Coder 🤖",
-      "En constante capacitación...",
-    ];
+  if (!typedEl) return;
+  const phrases = (window.SITE && window.SITE.typedPhrases) || ["Junior Developer"];
+  if (reduce) { typedEl.textContent = phrases[0]; return; }
 
-    let pi = 0,
-      ci = 0,
-      del = false;
+  let pi = 0, ci = 0, del = false;
+  function type() {
+    const phrase = phrases[pi];
+    ci += del ? -1 : 1;
+    typedEl.textContent = phrase.slice(0, ci);
 
-    function type() {
-      const phrase = phrases[pi];
-      typedEl.textContent = del
-        ? phrase.slice(0, ci - 1)
-        : phrase.slice(0, ci + 1);
-
-      del ? ci-- : ci++;
-
-      if (!del && ci === phrase.length) {
-        setTimeout(() => {
-          del = true;
-          type();
-        }, 2000);
-        return;
-      }
-      if (del && ci === 0) {
-        del = false;
-        pi = (pi + 1) % phrases.length;
-      }
-      setTimeout(type, del ? 38 : 68);
-    }
-    type();
+    if (!del && ci === phrase.length) return void setTimeout(() => { del = true; type(); }, 2000);
+    if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
+    setTimeout(type, del ? 38 : 68);
   }
+  type();
 })();

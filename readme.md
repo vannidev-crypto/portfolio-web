@@ -11,7 +11,8 @@ Portafolio personal de **Giovanni Hernández**, Ingeniero en Sistemas Computacio
 - **Fondo 3D animado** con Three.js.
 - **Diseño responsive** con menú hamburguesa para móvil.
 - **Proyectos filtrables por tecnología**, con tarjetas y ventana modal que incluye descripción, retos, aprendizajes, enlaces y botón de descarga.
-- **43 proyectos** clasificados como Solo, Equipo, Escolar o Cliente, con insignia de destacado.
+- **Proyectos** clasificados como Solo, Equipo, Escolar o Cliente, con destacados primero, búsqueda, filtros con conteo y botón "Ver más".
+- **Iconos Lucide** en lugar de emojis; los emojis de `data.js` se traducen al renderizar.
 - **Habilidades con barras de progreso** y nube de badges generadas desde un archivo de datos.
 - **Sección de formación** con certificaciones de AWS Skill Builder y Udemy en PDF.
 - **Contadores y animaciones** al hacer scroll.
@@ -24,7 +25,8 @@ Portafolio personal de **Giovanni Hernández**, Ingeniero en Sistemas Computacio
 | Estructura y lógica | HTML5, JavaScript (ES6+)               |
 | Estilos             | Tailwind CSS (CDN) + CSS personalizado |
 | Gráficos 3D         | Three.js r128                          |
-| Tipografías         | Orbitron y Fira Code (Google Fonts)    |
+| Tipografías         | Bricolage Grotesque y Fira Code (Google Fonts) |
+| Iconos              | Lucide 0.469 (CDN)                     |
 | Hosting             | Netlify                                |
 
 ## 📁 Estructura del proyecto
@@ -33,22 +35,20 @@ Portafolio personal de **Giovanni Hernández**, Ingeniero en Sistemas Computacio
 portfolio-vxnninndev-glitch/
 ├── index.html              # Página principal (todas las secciones)
 ├── css/
-│   └── styles.css          # Estilos personalizados
+│   └── styles.css          # Tokens de diseño y estilos
 ├── js/
+│   ├── config.js           # Ajustes: correo, formulario, frases del hero
+│   ├── utils.js            # Helpers: rutas, escape de texto, iconos
 │   ├── data.js             # Lista de proyectos (editar aquí)
 │   ├── skills-data.js      # Habilidades y badges (editar aquí)
 │   ├── certs.js            # Certificaciones AWS
-│   ├── projects.js         # Render, filtros y modal de proyectos
+│   ├── projects.js         # Filtros, búsqueda, paginación y modal
 │   ├── skills.js           # Render de habilidades
 │   ├── three-bg.js         # Fondo 3D con Three.js
-│   ├── animations.js       # Animaciones y contadores
-│   └── main.js             # Navegación y comportamiento general
-├── assets/
-│   └── img/
-│       ├── certificaciones aws/     # Certificados AWS (PDF)
-│       └── certificaciones udemy/   # Certificados Udemy (PDF)
+│   ├── animations.js       # Reveal, cifras del hero y escritura
+│   └── main.js             # Navegación y formulario
+├── assets/img/             # Certificados AWS y Udemy (PDF, nombres en minúsculas)
 └── downloads/              # Archivos .zip / .rar de cada proyecto
-    └── leeme.txt           # Cómo funciona el botón de descarga
 ```
 
 ## 🚀 Ejecutar en local
@@ -72,7 +72,7 @@ npx serve
 
 y entra a `http://localhost:8000`.
 
-> Tailwind, Three.js y las fuentes se cargan por CDN, así que necesitas conexión a internet.
+> Tailwind, Three.js, Lucide y las fuentes se cargan por CDN, así que necesitas conexión a internet.
 
 ## ✏️ Cómo actualizar el contenido
 
@@ -82,7 +82,9 @@ y entra a `http://localhost:8000`.
 | Cambiar habilidades, porcentajes o badges | `js/skills-data.js`                                                       |
 | Agregar certificaciones AWS               | `js/certs.js` + el PDF en `assets/img/`                                   |
 | Activar o quitar un botón de descarga     | campo `download` del proyecto en `js/data.js` (ver `downloads/leeme.txt`) |
-| Cambiar colores del tema                  | configuración de Tailwind en `index.html`                                 |
+| Cambiar colores del tema                  | variables `:root` en `css/styles.css` y config de Tailwind en `index.html` |
+| Conectar el formulario de contacto        | `formEndpoint` en `js/config.js` (Formspree) o déjalo vacío para usar el correo |
+| Cambiar las frases del hero               | `typedPhrases` en `js/config.js`                                          |
 
 Ejemplo de un proyecto en `js/data.js`:
 
@@ -123,3 +125,7 @@ Con el repositorio vinculado, cada `git push` a la rama `main` dispara un nuevo 
 ---
 
 ⭐ Si te gustó el portafolio, deja una estrella al repositorio.
+
+## ⚠️ Mayúsculas en nombres de archivo
+
+Git en Windows ignora mayúsculas/minúsculas, pero Netlify y GitHub no. Todos los archivos de `assets/` y `downloads/` están en **minúsculas** y el sitio convierte las rutas de `data.js` y `certs.js` a minúsculas al renderizar (`U.assetUrl` y `U.dl` en `js/utils.js`). Si agregas un archivo, nómbralo en minúsculas.

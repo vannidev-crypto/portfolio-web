@@ -9,7 +9,7 @@
 
   /* ── RENDERER ── */
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   /* ── SCENE / CAMERA ── */
@@ -26,7 +26,7 @@
   ];
 
   /* ── PARTICLES ── */
-  const COUNT     = window.innerWidth < 768 ? 700 : 1400;
+  const COUNT     = window.innerWidth < 768 ? 450 : 1000;
   const pos       = new Float32Array(COUNT * 3);
   const col       = new Float32Array(COUNT * 3);
   const velocities = [];
@@ -129,8 +129,10 @@
   const clock = new THREE.Clock();
 
   /* ── ANIMATE ── */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function animate() {
-    requestAnimationFrame(animate);
+    if (!reduceMotion) requestAnimationFrame(animate);
+    if (document.hidden) return;
     const t = clock.getElapsedTime();
 
     // Smooth mouse
@@ -183,6 +185,9 @@
     renderer.render(scene, camera);
   }
   animate();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !reduceMotion) requestAnimationFrame(animate);
+  });
 
   /* ── RESIZE ── */
   function onResize() {

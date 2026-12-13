@@ -108,7 +108,7 @@ window.AWS_CERT_BASE = AWS_CERT_BASE;
       .map(
         (it) => `
         <li>
-          <a href="${AWS_CERT_BASE}${encodeURI(it.file)}"
+          <a href="${U.assetUrl(AWS_CERT_BASE + it.file)}"
              target="_blank" rel="noopener noreferrer"
              class="cert-item">
             <span class="cert-dot"></span>
@@ -122,17 +122,19 @@ window.AWS_CERT_BASE = AWS_CERT_BASE;
     return `
       <div class="cert-group">
         <button class="cert-head" data-g="${gi}" aria-expanded="false">
-          <span class="cert-emoji">${g.emoji}</span>
+          <span class="cert-emoji">${U.icon(g.emoji, "award")}</span>
           <span class="cert-head-txt">
             <span class="cert-cat text-${g.color}">${g.category}</span>
             <span class="cert-desc">${g.description}</span>
           </span>
           <span class="cert-count">${g.items.length}</span>
-          <span class="cert-arrow">▾</span>
+          <span class="cert-arrow"><i data-lucide="chevron-down" aria-hidden="true"></i></span>
         </button>
         <ul class="cert-list" data-list="${gi}">${items}</ul>
       </div>`;
   }).join("");
+
+  U.refreshIcons();
 
   wrap.addEventListener("click", (e) => {
     const btn = e.target.closest(".cert-head");

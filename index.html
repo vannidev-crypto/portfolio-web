@@ -8,8 +8,18 @@
       name="description"
       content="Portafolio de Giovanni Hernández — Desarrollador Junior, Mobile y Web. React, Angular, Ionic, Node.js, Python."
     />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Giovanni Hernández — Desarrollador web y móvil"
+    />
+    <meta
+      property="og:description"
+      content="Proyectos, habilidades y certificaciones de un Ingeniero en Sistemas Computacionales."
+    />
+    <meta property="og:image" content="favicon/android-chrome-512x512.png" />
 
-    <!-- Favicon: pégalo dentro de <head> en index.html -->
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
     <link
       rel="icon"
@@ -29,258 +39,203 @@
       sizes="180x180"
       href="favicon/apple-touch-icon.png"
     />
-    <meta name="theme-color" content="#080E1A" />
+    <meta name="theme-color" content="#070B14" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Orbitron (display) + Fira Code (mono) -->
+    <!-- Fuentes: Bricolage Grotesque (texto y títulos) + Fira Code (código) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Fira+Code:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Three.js -->
+    <!-- Three.js + iconos Lucide (versiones fijas) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
-    <!-- Tailwind config -->
+    <!-- Tema de Tailwind (los mismos colores viven como variables en css/styles.css) -->
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
-              display: ["Orbitron", "sans-serif"],
+              sans: ["Bricolage Grotesque", "system-ui", "sans-serif"],
+              display: ["Bricolage Grotesque", "system-ui", "sans-serif"],
               mono: ["Fira Code", "monospace"],
             },
             colors: {
-              cyber: "#00FFD1",
-              neon: "#7B2FFF",
-              hot: "#FF2D78",
-              dim: "#080E1A",
-              panel: "#0C1527",
-              panelLt: "#111E35",
-              border: "#1A2E50",
-              slate: "#3A567A",
-              fog: "#5A7FA8",
+              cyber: "#2EF2D0",
+              neon: "#9B7BFF",
+              hot: "#FF4D94",
+              dim: "#070B14",
+              panel: "#0E1626",
+              panelLt: "#15203A",
+              border: "#1F2C47",
+              slate: "#5B7196",
+              fog: "#A9BAD6",
             },
           },
         },
       };
     </script>
 
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/styles.css" />
   </head>
 
-  <body class="bg-dim text-white font-mono overflow-x-hidden">
-    <!-- THREE.JS CANVAS -->
-    <canvas id="bg-canvas"></canvas>
+  <body class="bg-dim text-white font-sans">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-    <!-- ═══════════════════════════════════════
-       NAVBAR
-  ═══════════════════════════════════════ -->
-    <nav id="navbar">
-      <div
-        class="nav-inner max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
+    <!-- ═════════ NAVBAR ═════════ -->
+    <header id="navbar">
+      <nav
+        class="nav-inner max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
+        aria-label="Principal"
       >
-        <!-- Logo -->
-        <a
-          href="#hero"
-          class="logo font-display font-bold text-lg tracking-widest"
-        >
+        <a href="#hero" class="logo" aria-label="Inicio">
           <span class="text-hot">[</span><span class="text-cyber">GH</span
           ><span class="text-hot">]</span>
         </a>
 
-        <!-- Desktop links -->
-        <div class="hidden md:flex items-center gap-7" id="nav-links">
-          <a href="#sobre-mi" class="nlink">sobre_mí</a>
-          <a href="#habilidades" class="nlink">habilidades</a>
-          <a href="#proyectos" class="nlink">proyectos</a>
-          <a href="#formacion" class="nlink">formación</a>
-          <a href="#contacto" class="nlink">contacto</a>
-          <a href="mailto:giovxnnihernxdez@gmail.com" class="btn-hire"
-            >Contrátame</a
-          >
+        <div class="hidden md:flex items-center gap-8" id="nav-links">
+          <a href="#sobre-mi" class="nlink">Sobre mí</a>
+          <a href="#proyectos" class="nlink">Proyectos</a>
+          <a href="#habilidades" class="nlink">Habilidades</a>
+          <a href="#formacion" class="nlink">Formación</a>
+          <a href="#contacto" class="nlink">Contacto</a>
+          <a href="#contacto" class="btn-hire">Contrátame</a>
         </div>
 
-        <!-- Hamburger -->
         <button
           id="ham-btn"
-          class="md:hidden text-cyber focus:outline-none"
-          aria-label="Menú"
+          class="md:hidden ham"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
         >
-          <svg
-            id="ham-open"
-            class="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"
-            />
-          </svg>
-          <svg
-            id="ham-close"
-            class="w-6 h-6 hidden"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
+          <i data-lucide="menu" id="ham-open"></i>
+          <i data-lucide="x" id="ham-close" class="hidden"></i>
         </button>
-      </div>
+      </nav>
 
-      <!-- Mobile menu -->
       <div id="mobile-nav" class="md:hidden hidden">
-        <div class="px-5 py-5 flex flex-col gap-4 border-t border-border">
-          <a href="#sobre-mi" class="mob-link">// sobre_mí</a>
-          <a href="#habilidades" class="mob-link">// habilidades</a>
-          <a href="#proyectos" class="mob-link">// proyectos</a>
-          <a href="#formacion" class="mob-link">// formación</a>
-          <a href="#contacto" class="mob-link">// contacto</a>
-          <a
-            href="mailto:giovxnnihernxdez@gmail.com"
-            class="btn-hire text-center"
-            >Contrátame</a
+        <div class="px-5 py-4 flex flex-col">
+          <a href="#sobre-mi" class="mob-link">Sobre mí</a>
+          <a href="#proyectos" class="mob-link">Proyectos</a>
+          <a href="#habilidades" class="mob-link">Habilidades</a>
+          <a href="#formacion" class="mob-link">Formación</a>
+          <a href="#contacto" class="mob-link">Contacto</a>
+          <a href="#contacto" class="btn-hire text-center mt-4">Contrátame</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- ═════════ HERO ═════════ -->
+      <section id="hero" class="hero">
+        <div class="max-w-6xl mx-auto w-full px-5 sm:px-8">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Disponible para trabajar</span>
+          </div>
+
+          <h1 class="hero-name">
+            <span class="block">Giovanni</span>
+            <span class="block">Hernández</span>
+          </h1>
+
+          <p class="hero-role" aria-live="off">
+            <span class="prompt">$</span>
+            <span id="typed"></span
+            ><span class="type-cursor" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero-bio">
+            Ingeniero en Sistemas Computacionales. Desarrollo
+            <strong>sistemas web y apps móviles</strong> de principio a fin con
+            JavaScript, Angular, React, Node.js y Python, y uso la
+            <strong>IA</strong> como herramienta para diseñar mejores
+            soluciones.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyectos" class="cta-primary">Ver proyectos</a>
+            <a href="#contacto" class="cta-ghost">Escríbeme</a>
+            <a
+              href="https://github.com/vannidev-crypto"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="icon-btn"
+              aria-label="GitHub"
+            >
+              <i data-lucide="github"></i>
+            </a>
+          </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>Proyectos</dt>
+              <dd>
+                <span class="counter" data-source="projects" data-target="43"
+                  >0</span
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>Cursos AWS</dt>
+              <dd>
+                <span class="counter" data-source="aws" data-target="48"
+                  >0</span
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>Cursos Udemy</dt>
+              <dd>
+                <span class="counter" data-source="udemy" data-target="7"
+                  >0</span
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>Tecnologías</dt>
+              <dd>
+                <span class="counter" data-source="techs" data-target="12"
+                  >0</span
+                >
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ═════════ SOBRE MÍ ═════════ -->
+      <section id="sobre-mi" class="section-pad px-5">
+        <div class="max-w-6xl mx-auto">
+          <header class="sec-header">
+            <h2 class="sec-title">Sobre mí</h2>
+            <p class="sec-sub">Quién soy y cómo trabajo.</p>
+          </header>
+
+          <div
+            class="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-start"
           >
-        </div>
-      </div>
-    </nav>
-
-    <!-- ═══════════════════════════════════════
-       HERO
-  ═══════════════════════════════════════ -->
-    <section
-      id="hero"
-      class="relative min-h-screen flex items-center justify-center px-5 overflow-hidden"
-    >
-      <div class="relative z-10 max-w-4xl mx-auto text-center">
-        <!-- Status pill -->
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span>Recién Egresado · Disponible para trabajar</span>
-        </div>
-
-        <!-- Name -->
-        <h1 class="hero-name font-display font-black leading-none mt-5 mb-2">
-          <span class="block hero-line-1">GIOVANNI</span>
-          <span class="block hero-line-2">HERNÁNDEZ</span>
-        </h1>
-
-        <!-- Role typing -->
-        <div class="flex items-center justify-center gap-2 mt-4 mb-6">
-          <span class="text-hot font-mono text-sm sm:text-base">$</span>
-          <span
-            id="typed"
-            class="font-mono text-cyber text-sm sm:text-base tracking-wider"
-          ></span>
-          <span class="type-cursor">▋</span>
-        </div>
-
-        <!-- Bio -->
-        <p
-          class="text-fog max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-10"
-        >
-          Ingeniero en Sistemas Computacionales especializado en
-          <span class="text-cyber">desarrollo web y móvil</span>. Stack
-          completo: JavaScript · Angular · React · Node.js · Python. Apasionado
-          por la <span class="text-hot">IA aplicada al desarrollo</span> y la
-          arquitectura de software moderna.
-        </p>
-
-        <!-- CTAs -->
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          <a href="#proyectos" class="cta-primary">Ver Proyectos →</a>
-          <a href="#contacto" class="cta-ghost">Contactar</a>
-        </div>
-
-        <!-- Stats -->
-        <div class="hero-stats mt-16">
-          <div class="stat-item">
-            <div class="stat-val counter" data-target="1">0</div>
-            <div class="stat-lbl">AÑO EXP.</div>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="stat-item">
-            <div class="stat-val counter" data-target="10">0</div>
-            <div class="stat-lbl">PROYECTOS</div>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="stat-item">
-            <div class="stat-val counter" data-target="12">0</div>
-            <div class="stat-lbl">TECNOLOGÍAS</div>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="stat-item">
-            <div class="stat-val counter" data-target="7">0</div>
-            <div class="stat-lbl">CURSOS UDEMY</div>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="stat-item">
-            <div class="stat-val counter" data-target="48">0</div>
-            <div class="stat-lbl">CERTIF. AWS</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scroll hint -->
-      <div class="scroll-hint">
-        <span>scroll</span>
-        <svg
-          class="w-4 h-4 text-cyber animate-bounce"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-       SOBRE MÍ
-  ═══════════════════════════════════════ -->
-    <section id="sobre-mi" class="section-pad px-5">
-      <div class="max-w-6xl mx-auto">
-        <div class="sec-header">
-          <span class="sec-num">01</span>
-          <h2 class="sec-title">Sobre <span class="text-cyber">Mí</span></h2>
-          <div class="sec-line"></div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-12 items-start">
-          <!-- Terminal card -->
-          <div class="reveal-left">
-            <div class="terminal">
-              <div class="term-bar">
-                <span class="dot red"></span><span class="dot yellow"></span
-                ><span class="dot green"></span>
-                <span class="term-title">developer.config.js</span>
-              </div>
-              <pre
-                class="term-body"
-              ><code><span class="kw">const</span> <span class="fn">giovanni</span> = {
+            <div class="reveal">
+              <div class="terminal">
+                <div class="term-bar">
+                  <span class="dot red"></span><span class="dot yellow"></span
+                  ><span class="dot green"></span>
+                  <span class="term-title">developer.config.js</span>
+                </div>
+                <pre
+                  class="term-body"
+                ><code><span class="kw">const</span> <span class="fn">giovanni</span> = {
   <span class="key">nombre</span>:      <span class="str">"Giovanni Hernández"</span>,
   <span class="key">titulo</span>:      <span class="str">"ING. Sistemas Computacionales"</span>,
-  <span class="key">estado</span>:      <span class="str">"Recién Egresado 🎓"</span>,
+  <span class="key">estado</span>:      <span class="str">"Disponible para trabajar"</span>,
   <span class="key">ubicacion</span>:   <span class="str">"H. Zitácuaro, Mich."</span>,
   <span class="key">experiencia</span>: <span class="str">"+1 año"</span>,
   <span class="key">disponible</span>:  <span class="bool">true</span>,
@@ -297,443 +252,395 @@
   ],
   <span class="key">contacto</span>: <span class="str">"giovxnnihernxdez@gmail.com"</span>
 };</code></pre>
+              </div>
+            </div>
+
+            <div class="reveal space-y-5">
+              <p class="prose-p">
+                Soy <strong>Ingeniero en Sistemas Computacionales</strong> y
+                desarrollo web y apps móviles. He construido sistemas completos,
+                desde tiendas y plataformas de empleo hasta SaaS, con
+                <strong>React, Angular y Node.js</strong>. Me adapto rápido a
+                distintos equipos y entornos, y para mí
+                <strong>programar en equipo</strong> es tan importante como
+                programar bien.
+              </p>
+              <p class="prose-p">
+                Sigo aprendiendo herramientas nuevas y trabajo con
+                <strong>IA</strong> como parte de mi flujo: no solo para
+                escribir código más rápido, sino para pensar mejor las
+                soluciones. Me gusta ir más allá de lo evidente y explicar lo
+                que construyo con claridad, en código y en palabras.
+              </p>
+
+              <ul class="focus-list">
+                <li class="focus-item">
+                  <span class="focus-ico"><i data-lucide="globe"></i></span>
+                  <div>
+                    <h3>Desarrollo web</h3>
+                    <p>Frontend y backend</p>
+                  </div>
+                </li>
+                <li class="focus-item">
+                  <span class="focus-ico"
+                    ><i data-lucide="smartphone"></i
+                  ></span>
+                  <div>
+                    <h3>Apps móviles</h3>
+                    <p>React Native, Ionic y Kotlin</p>
+                  </div>
+                </li>
+                <li class="focus-item">
+                  <span class="focus-ico"><i data-lucide="server"></i></span>
+                  <div>
+                    <h3>Servidores</h3>
+                    <p>Linux</p>
+                  </div>
+                </li>
+                <li class="focus-item">
+                  <span class="focus-ico"><i data-lucide="bot"></i></span>
+                  <div>
+                    <h3>IA aplicada</h3>
+                    <p>Codificación asistida</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ PROYECTOS ═════════ -->
+      <section id="proyectos" class="section-pad px-5 band">
+        <div class="max-w-6xl mx-auto">
+          <header class="sec-header">
+            <h2 class="sec-title">Proyectos</h2>
+            <p class="sec-sub">
+              Sistemas completos, apps móviles y ejercicios de práctica. Abre
+              cualquiera para ver retos y aprendizajes.
+            </p>
+          </header>
+
+          <!-- Barra de herramientas: búsqueda + destacados -->
+          <div class="toolbar">
+            <label class="search-box">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input
+                id="proj-search"
+                type="search"
+                placeholder="Buscar por nombre o tecnología"
+                autocomplete="off"
+                aria-label="Buscar proyectos"
+              />
+            </label>
+            <button
+              id="only-featured"
+              class="fbtn"
+              type="button"
+              aria-pressed="false"
+            >
+              <i data-lucide="star" aria-hidden="true"></i> Solo destacados
+            </button>
+          </div>
+
+          <!-- Filtros (se generan desde js/data.js, con conteo) -->
+          <div
+            id="filters"
+            class="filters"
+            role="group"
+            aria-label="Filtrar por tecnología"
+          ></div>
+
+          <p id="proj-count" class="proj-count" aria-live="polite"></p>
+
+          <div id="proj-grid" class="proj-grid"></div>
+
+          <div id="no-results" class="hidden empty-state">
+            <p>
+              No hay proyectos con ese filtro. Prueba otra tecnología o borra la
+              búsqueda.
+            </p>
+          </div>
+
+          <div class="text-center mt-10">
+            <button id="load-more" class="cta-ghost" type="button">
+              Ver más proyectos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ HABILIDADES ═════════ -->
+      <section id="habilidades" class="section-pad px-5">
+        <div class="max-w-6xl mx-auto">
+          <header class="sec-header">
+            <h2 class="sec-title">Habilidades y conocimientos técnicos</h2>
+            <p class="sec-sub">
+              Mi nivel en cada herramienta: básico, intermedio o avanzado. Las
+              etiquetas "aprendiendo" marcan lo que estoy estudiando ahora.
+            </p>
+          </header>
+
+          <!-- Tarjetas generadas desde js/skills-data.js (edita ese archivo) -->
+          <div
+            id="skills-grid"
+            class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+          ></div>
+
+          <div id="skill-badges" class="badges-cloud reveal mt-12"></div>
+        </div>
+      </section>
+
+      <!-- ═════════ FORMACIÓN ═════════ -->
+      <section id="formacion" class="section-pad px-5 band">
+        <div class="max-w-4xl mx-auto">
+          <header class="sec-header">
+            <h2 class="sec-title">Formación académica</h2>
+          </header>
+
+          <div class="tl-wrap">
+            <div class="tl-item reveal">
+              <div class="tl-dot" style="background: var(--cyber)"></div>
+              <div class="tl-card">
+                <div class="tl-meta">
+                  <span class="tl-period">2022 — 2025</span>
+                  <span class="tl-badge ok"
+                    ><i data-lucide="check-circle-2"></i> Egresado</span
+                  >
+                </div>
+                <h3 class="tl-title">Ingeniería en Sistemas Computacionales</h3>
+                <p class="tl-sub">Grupo ISIMA · Toluca de Lerdo, EDOMEX.</p>
+                <p class="tl-desc">
+                  Formación integral en desarrollo de software, redes, bases de
+                  datos y sistemas operativos. Titulado.
+                </p>
+              </div>
+            </div>
+
+            <div class="tl-item reveal">
+              <div class="tl-dot" style="background: var(--hot)"></div>
+              <div class="tl-card">
+                <div class="tl-meta">
+                  <span class="tl-period">2019 — 2022</span>
+                  <span class="tl-badge">Completado</span>
+                </div>
+                <h3 class="tl-title">Carrera técnica en programación</h3>
+                <p class="tl-sub">CBTis No. 162 · H. Zitácuaro, Mich.</p>
+                <p class="tl-desc">
+                  Base técnica en programación, lógica computacional, algoritmos
+                  y desarrollo de software.
+                </p>
+              </div>
             </div>
           </div>
 
-          <!-- Info -->
-          <div class="space-y-5 reveal-right">
-            <p class="text-fog text-sm leading-relaxed">
-              Soy
-              <span class="text-white font-semibold"
-                >Ingeniero en Sistemas Computacionales</span
+          <!-- Cursos Udemy -->
+          <div class="mt-16 reveal">
+            <h3 class="sub-title">
+              <i data-lucide="book-open"></i> Cursos en Udemy
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="course-card">
+                <h4 class="course-title">Desarrollo Web Completo</h4>
+                <p class="course-sub">HTML5, CSS3, JS, AJAX, PHP y MySQL</p>
+              </div>
+              <div class="course-card">
+                <h4 class="course-title">Master en CSS</h4>
+                <p class="course-sub">
+                  Responsive, SASS, Flexbox, Grid y Bootstrap
+                </p>
+              </div>
+              <div class="course-card">
+                <h4 class="course-title">JavaScript Moderno</h4>
+                <p class="course-sub">JS, TypeScript, React, Vue, Express</p>
+              </div>
+              <div class="course-card">
+                <h4 class="course-title">React Native CLI</h4>
+                <p class="course-sub">React Native</p>
+              </div>
+              <div class="course-card">
+                <h4 class="course-title">Ionic 6</h4>
+                <p class="course-sub">Angular, Ionic, Capacitor</p>
+              </div>
+              <div class="course-card">
+                <h4 class="course-title">Universidad Java</h4>
+                <p class="course-sub">De cero a experto — Java completo</p>
+              </div>
+              <div class="course-card">
+                <h4 class="course-title">Universidad Python</h4>
+                <p class="course-sub">De cero a experto — Python completo</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificaciones AWS -->
+          <div class="mt-16 reveal">
+            <h3 class="sub-title">
+              <i data-lucide="award"></i> Certificaciones AWS
+              <span class="cert-badge"
+                ><span id="aws-cert-count">0</span> cursos</span
               >
-              recién egresado y apasionado por la tecnología, orientado al
-              desarrollo web y móvil. Cuento con formación técnica y experiencia
-              práctica en tecnologías modernas como
-              <span class="text-cyber">React y Angular</span>, me adapto rápido
-              a distintos entornos y equipos de trabajo, para mí
-              <span class="text-hot">programar en equipo</span> es tan
-              importante como programar bien.
+            </h3>
+            <p class="text-fog text-sm mb-6 max-w-2xl leading-relaxed">
+              Formación completada en
+              <strong class="text-white">AWS Skill Builder</strong>: Cloud
+              Practitioner, DevOps, Machine Learning / IA generativa y SysOps.
+              Abre cada categoría para ver y descargar los certificados.
             </p>
-            <p class="text-fog text-sm leading-relaxed">
-              Me gusta estar en constante aprendizaje de nuevas herramientas y
-              frameworks, complemento mi flujo de desarrollo con
-              <span class="text-cyber">IA</span> para optimizar procesos y
-              resolver problemas de forma más eficiente no solo para escribir
-              código más rápido, sino para pensar mejor las soluciones. Disfruto
-              ir un poco más allá de lo evidente así como explicar lo que
-              construyo de forma clara, tanto en código como en palabras.
-            </p>
-
-            <!-- Mini cards -->
-            <div class="grid grid-cols-2 gap-3 mt-6">
-              <div class="mini-card hover:border-cyber/60">
-                <div class="mini-icon text-cyber">🌐</div>
-                <div class="mini-label">Desarrollo Web</div>
-                <div class="mini-sub">Frontend & Backend</div>
-              </div>
-              <div class="mini-card hover:border-hot/60">
-                <div class="mini-icon text-hot">📱</div>
-                <div class="mini-label">Apps Móviles</div>
-                <div class="mini-sub">React Native · Ionic · Kotlin</div>
-              </div>
-              <div class="mini-card hover:border-neon/60">
-                <div class="mini-icon text-neon">🖧</div>
-                <div class="mini-label">Servidores</div>
-                <div class="mini-sub">Linux</div>
-              </div>
-              <div class="mini-card hover:border-cyber/60">
-                <div class="mini-icon text-cyber">🤖</div>
-                <div class="mini-label">IA Aplicada</div>
-                <div class="mini-sub">Codificación asistida</div>
-              </div>
-            </div>
+            <div id="aws-certs" class="flex flex-col gap-3"></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ═══════════════════════════════════════
-       HABILIDADES
-  ═══════════════════════════════════════ -->
-    <section id="habilidades" class="section-pad px-5 bg-panel/40">
-      <div class="max-w-6xl mx-auto">
-        <div class="sec-header">
-          <span class="sec-num">02</span>
-          <h2 class="sec-title">
-            Habilidades y Conocimientos <span class="text-cyber">Técnicos</span>
-          </h2>
-          <div class="sec-line"></div>
-        </div>
+      <!-- ═════════ CONTACTO ═════════ -->
+      <section id="contacto" class="section-pad px-5">
+        <div class="max-w-5xl mx-auto">
+          <header class="sec-header">
+            <h2 class="sec-title">¿Trabajamos juntos?</h2>
+            <p class="sec-sub">
+              Estoy disponible para empleo, freelance y proyectos colaborativos.
+              Cuéntame qué necesitas.
+            </p>
+          </header>
 
-        <!-- Tarjetas generadas desde js/skills-data.js (edita ese archivo) -->
-        <div
-          id="skills-grid"
-          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        ></div>
-
-        <!-- Tech badges cloud -->
-        <div id="skill-badges" class="badges-cloud reveal-up mt-14">
-          <!-- Badges generados desde SKILL_BADGES en js/skills-data.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-       PROYECTOS
-  ═══════════════════════════════════════ -->
-    <section id="proyectos" class="section-pad px-5">
-      <div class="max-w-6xl mx-auto">
-        <div class="sec-header">
-          <span class="sec-num">03</span>
-          <h2 class="sec-title">
-            Mis <span class="text-cyber">Proyectos</span>
-          </h2>
-          <div class="sec-line"></div>
-        </div>
-
-        <!-- Filtros -->
-        <div id="filters" class="flex flex-wrap gap-2 mb-10">
-          <button class="fbtn active" data-f="all">Todos</button>
-          <button class="fbtn" data-f="java">Java</button>
-          <button class="fbtn" data-f="react">React</button>
-          <button class="fbtn" data-f="angular">Angular</button>
-          <button class="fbtn" data-f="vue">Vue</button>
-          <button class="fbtn" data-f="ionic">Ionic</button>
-          <button class="fbtn" data-f="nodejs">Node.js</button>
-          <button class="fbtn" data-f="python">Python</button>
-          <button class="fbtn" data-f="php">PHP</button>
-          <button class="fbtn" data-f="mysql">MySQL</button>
-          <button class="fbtn" data-f="mobile">Móvil</button>
-          <button class="fbtn" data-f="linux">Linux/Redes</button>
-        </div>
-
-        <!-- Grid -->
-        <div
-          id="proj-grid"
-          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        ></div>
-        <div id="no-results" class="hidden py-20 text-center">
-          <p class="text-fog font-mono text-sm">
-            // sin resultados para ese filtro
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-       FORMACIÓN
-  ═══════════════════════════════════════ -->
-    <section id="formacion" class="section-pad px-5 bg-panel/40">
-      <div class="max-w-4xl mx-auto">
-        <div class="sec-header">
-          <span class="sec-num">04</span>
-          <h2 class="sec-title">
-            Formación <span class="text-cyber">Académica</span>
-          </h2>
-          <div class="sec-line"></div>
-        </div>
-
-        <!-- Timeline -->
-        <div class="tl-wrap">
-          <div class="tl-item reveal-left">
-            <div
-              class="tl-dot"
-              style="
-                background: var(--cyber);
-                box-shadow: 0 0 10px var(--cyber);
-              "
-            ></div>
-            <div class="tl-card border-cyber/30 hover:border-cyber/70">
-              <div class="tl-meta">
-                <span class="tl-period text-cyber">2022 — 2025</span>
+          <div class="grid md:grid-cols-2 gap-10">
+            <div class="space-y-3 reveal">
+              <a href="mailto:giovxnnihernxdez@gmail.com" class="contact-row">
+                <span class="contact-icon"><i data-lucide="mail"></i></span>
                 <span
-                  class="tl-badge"
-                  style="
-                    color: var(--cyber);
-                    border-color: var(--cyber);
-                    background: rgba(0, 255, 209, 0.07);
-                  "
-                  >✅ Egresado</span
+                  ><span class="contact-lbl">Correo</span
+                  ><span class="contact-val"
+                    >giovxnnihernxdez@gmail.com</span
+                  ></span
+                >
+              </a>
+              <a href="tel:5571515911" class="contact-row">
+                <span class="contact-icon"><i data-lucide="phone"></i></span>
+                <span
+                  ><span class="contact-lbl">Teléfono</span
+                  ><span class="contact-val">(55) 715 159 5911</span></span
+                >
+              </a>
+              <a
+                href="https://github.com/vannidev-crypto"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-row"
+              >
+                <span class="contact-icon"><i data-lucide="github"></i></span>
+                <span
+                  ><span class="contact-lbl">GitHub</span
+                  ><span class="contact-val"
+                    >github.com/vannidev-crypto</span
+                  ></span
+                >
+              </a>
+              <div class="contact-row static">
+                <span class="contact-icon"><i data-lucide="map-pin"></i></span>
+                <span
+                  ><span class="contact-lbl">Ubicación</span
+                  ><span class="contact-val"
+                    >H. Zitácuaro, Michoacán</span
+                  ></span
                 >
               </div>
-              <h3 class="tl-title">Ingeniería en Sistemas Computacionales</h3>
-              <p class="tl-sub">Grupo ISIMA · Toluca de Lerdo, EDOMEX.</p>
-              <p class="tl-desc">
-                Formación integral en desarrollo de software, redes, bases de
-                datos y sistemas operativos. Titulación en proceso.
-              </p>
             </div>
-          </div>
 
-          <div class="tl-item reveal-left" style="animation-delay: 0.15s">
-            <div
-              class="tl-dot"
-              style="background: var(--hot); box-shadow: 0 0 10px var(--hot)"
-            ></div>
-            <div class="tl-card border-hot/30 hover:border-hot/70">
-              <div class="tl-meta">
-                <span class="tl-period text-hot">2019 — 2022</span>
-                <span
-                  class="tl-badge"
-                  style="
-                    color: var(--hot);
-                    border-color: var(--hot);
-                    background: rgba(255, 45, 120, 0.07);
-                  "
-                  >Completado</span
-                >
-              </div>
-              <h3 class="tl-title">Carrera Técnica en Programación</h3>
-              <p class="tl-sub">CBTis No. 162 · H. Zitácuaro, Mich.</p>
-              <p class="tl-desc">
-                Base técnica en programación, lógica computacional, algoritmos y
-                desarrollo de software.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cursos Udemy -->
-        <div class="mt-16 reveal-up">
-          <h3
-            class="font-display font-bold text-white text-xl mb-7 flex items-center gap-3"
-          >
-            <span class="text-cyber">📚</span> Cursos & Certificaciones
-          </h3>
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="course-card group hover:border-cyber/60">
-              <div class="course-platform">UDEMY</div>
-              <h4 class="course-title group-hover:text-cyber">
-                Desarrollo Web Completo
-              </h4>
-              <p class="course-sub">HTML5, CSS3, JS, AJAX, PHP y MySQL</p>
-            </div>
-            <div class="course-card group hover:border-hot/60">
-              <div class="course-platform">UDEMY</div>
-              <h4 class="course-title group-hover:text-hot">Master en CSS</h4>
-              <p class="course-sub">
-                Responsive, SASS, Flexbox, Grid y Bootstrap
-              </p>
-            </div>
-            <div class="course-card group hover:border-cyber/60">
-              <div class="course-platform">UDEMY</div>
-              <h4 class="course-title group-hover:text-cyber">
-                JavaScript Moderno
-              </h4>
-              <p class="course-sub">JS, TypeScript, React, Vue, Express</p>
-            </div>
-            <div class="course-card group hover:border-cyber/60">
-              <div class="course-platform">UDEMY</div>
-              <h4 class="course-title group-hover:text-cyber">
-                React Native CLI
-              </h4>
-              <p class="course-sub">React Native</p>
-            </div>
-            <div class="course-card group hover:border-cyber/60">
-              <div class="course-platform">UDEMY</div>
-              <h4 class="course-title group-hover:text-cyber">Ionic 6</h4>
-              <p class="course-sub">Angular, Ionic, Capacitor</p>
-            </div>
-            <div class="course-card group hover:border-neon/60">
-              <div class="course-platform">UDEMY</div>
-              <h4 class="course-title group-hover:text-neon">
-                Universidad Java
-              </h4>
-              <p class="course-sub">De Cero a Experto — Java completo</p>
-            </div>
-            <div class="course-card group hover:border-neon/60">
-              <div class="course-platform">UDEMY</div>
-              <h4 class="course-title group-hover:text-neon">
-                Universidad Python
-              </h4>
-              <p class="course-sub">De Cero a Experto — Python completo</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Certificaciones AWS -->
-        <div class="mt-16 reveal-up">
-          <h3
-            class="font-display font-bold text-white text-xl mb-2 flex items-center gap-3"
-          >
-            <span class="text-hot">🏅</span> Certificaciones AWS
-            <span class="cert-badge"
-              ><span id="aws-cert-count">0</span> cursos</span
-            >
-          </h3>
-          <p class="text-fog text-xs mb-7 max-w-2xl leading-relaxed">
-            Formación completada en <strong>AWS Skill Builder</strong>,
-            cubriendo rutas de Cloud Practitioner, DevOps, Machine Learning / IA
-            generativa y SysOps. Haz clic en cada categoría para ver y abrir los
-            certificados.
-          </p>
-          <div id="aws-certs" class="flex flex-col gap-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-       CONTACTO
-  ═══════════════════════════════════════ -->
-    <section id="contacto" class="section-pad px-5">
-      <div class="max-w-4xl mx-auto">
-        <div class="sec-header">
-          <span class="sec-num">05</span>
-          <h2 class="sec-title">
-            ¿Trabajamos <span class="text-cyber">Juntos?</span>
-          </h2>
-          <div class="sec-line"></div>
-          <p class="text-fog text-sm mt-3 max-w-lg">
-            Estoy disponible para empleo, freelance y proyectos colaborativos.
-            ¡Hablemos!
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-12">
-          <!-- Contact links -->
-          <div class="space-y-4 reveal-left">
-            <a
-              href="mailto:giovxnnihernxdez@gmail.com"
-              class="contact-row group hover:border-cyber/60"
-            >
-              <div class="contact-icon text-cyber bg-cyber/10 border-cyber/30">
-                ✉
-              </div>
-              <div>
-                <div class="contact-lbl">Email</div>
-                <div class="contact-val group-hover:text-cyber">
-                  giovxnnihernxdez@gmail.com
+            <div class="reveal">
+              <div class="terminal">
+                <div class="term-bar">
+                  <span class="dot red"></span><span class="dot yellow"></span
+                  ><span class="dot green"></span>
+                  <span class="term-title">enviar_mensaje</span>
                 </div>
-              </div>
-            </a>
-            <a
-              href="tel:5571515911"
-              class="contact-row group hover:border-hot/60"
-            >
-              <div class="contact-icon text-hot bg-hot/10 border-hot/30">
-                📞
-              </div>
-              <div>
-                <div class="contact-lbl">Teléfono</div>
-                <div class="contact-val group-hover:text-hot">
-                  (55) 715 159 5911
-                </div>
-              </div>
-            </a>
-            <a
-              href="https://github.com/vannidev-crypto"
-              target="_blank"
-              rel="noopener"
-              class="contact-row group hover:border-neon/60"
-            >
-              <div class="contact-icon text-neon bg-neon/10 border-neon/30">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path
-                    d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"
-                  />
-                </svg>
-              </div>
-              <div>
-                <div class="contact-lbl">GitHub</div>
-                <div class="contact-val group-hover:text-neon">
-                  github.com/vannidev-crypto
-                </div>
-              </div>
-            </a>
-            <div class="contact-row">
-              <div class="contact-icon text-fog bg-fog/10 border-fog/20">
-                📍
-              </div>
-              <div>
-                <div class="contact-lbl">Ubicación</div>
-                <div class="contact-val">H. Zitácuaro, Michoacán</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Form -->
-          <div class="reveal-right">
-            <div class="terminal">
-              <div class="term-bar">
-                <span class="dot red"></span><span class="dot yellow"></span
-                ><span class="dot green"></span>
-                <span class="term-title">send_message()</span>
-              </div>
-              <div class="p-5">
-                <form id="contact-form" novalidate class="space-y-4">
-                  <div>
-                    <label class="form-label">// nombre</label>
+                <div class="p-5">
+                  <form id="contact-form" novalidate class="space-y-4">
                     <input
-                      id="f-name"
                       type="text"
-                      placeholder="Tu nombre"
-                      class="form-input"
-                      required
+                      id="f-company"
+                      name="company"
+                      class="hp"
+                      tabindex="-1"
+                      autocomplete="off"
+                      aria-hidden="true"
                     />
-                  </div>
-                  <div>
-                    <label class="form-label">// email</label>
-                    <input
-                      id="f-email"
-                      type="email"
-                      placeholder="tu@email.com"
-                      class="form-input"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label class="form-label">// mensaje</label>
-                    <textarea
-                      id="f-msg"
-                      rows="4"
-                      placeholder="Hola Giovanni, me gustaría..."
-                      class="form-input resize-none"
-                      required
-                    ></textarea>
-                  </div>
-                  <button type="submit" class="form-submit">
-                    Enviar Mensaje →
-                  </button>
-                  <div
-                    id="form-feedback"
-                    class="hidden text-center text-sm font-mono pt-1"
-                  ></div>
-                </form>
+                    <div>
+                      <label class="form-label" for="f-name">Nombre</label>
+                      <input
+                        id="f-name"
+                        name="name"
+                        type="text"
+                        placeholder="Tu nombre"
+                        class="form-input"
+                        autocomplete="name"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label class="form-label" for="f-email">Correo</label>
+                      <input
+                        id="f-email"
+                        name="email"
+                        type="email"
+                        placeholder="tu@correo.com"
+                        class="form-input"
+                        autocomplete="email"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label class="form-label" for="f-msg">Mensaje</label>
+                      <textarea
+                        id="f-msg"
+                        name="message"
+                        rows="4"
+                        placeholder="Hola Giovanni, me gustaría..."
+                        class="form-input resize-none"
+                        required
+                      ></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                      Enviar mensaje
+                    </button>
+                    <div
+                      id="form-feedback"
+                      class="hidden text-center text-sm pt-1"
+                      role="status"
+                    ></div>
+                  </form>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- ═══════════════════════════════════════
-       FOOTER
-  ═══════════════════════════════════════ -->
-    <footer class="border-t border-border py-8 px-5">
+    <!-- ═════════ FOOTER ═════════ -->
+    <footer class="site-footer">
       <div
-        class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4"
+        class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4"
       >
-        <span class="font-display font-bold text-lg text-cyber tracking-widest">
-          <span class="text-hot">[</span>GH<span class="text-hot">]</span>
-        </span>
-        <p class="text-fog text-xs font-mono text-center">
-          © 2025 Giovanni Hernández · Ingeniería en Sistemas Computacionales
+        <span class="logo"
+          ><span class="text-hot">[</span><span class="text-cyber">GH</span
+          ><span class="text-hot">]</span></span
+        >
+        <p class="text-fog text-sm text-center">
+          © <span id="year">2025</span> Giovanni Hernández · Ingeniería en
+          Sistemas Computacionales
         </p>
         <a
           href="https://github.com/vannidev-crypto"
           target="_blank"
-          rel="noopener"
-          class="text-fog hover:text-cyber transition-colors text-xs font-mono"
+          rel="noopener noreferrer"
+          class="foot-link"
         >
-          GitHub →
+          <i data-lucide="github"></i> GitHub
         </a>
       </div>
     </footer>
 
-    <!-- ═══════════════════════════════════════
-       PROJECT MODAL
-  ═══════════════════════════════════════ -->
+    <!-- ═════════ MODAL DE PROYECTO ═════════ -->
     <div
       id="modal"
       class="modal-overlay hidden"
@@ -742,12 +649,19 @@
       aria-labelledby="modal-title"
     >
       <div id="modal-backdrop" class="modal-backdrop"></div>
-      <div id="modal-box" class="modal-box">
-        <!-- Injected by JS -->
-      </div>
+      <div id="modal-box" class="modal-box"></div>
     </div>
 
-    <!-- Scripts -->
+    <noscript>
+      <p style="padding: 24px; text-align: center; color: #a9bad6">
+        Este portafolio necesita JavaScript para mostrar los proyectos.
+        Escríbeme a giovxnnihernxdez@gmail.com.
+      </p>
+    </noscript>
+
+    <!-- Scripts (el orden importa: config y utils primero) -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
     <script src="js/data.js"></script>
     <script src="js/certs.js"></script>
     <script src="js/skills-data.js"></script>
